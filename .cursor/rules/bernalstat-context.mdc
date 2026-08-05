@@ -1,0 +1,14 @@
+---
+description: Use DESIGN.md as canonical context for genice3-bernalstat work
+globs:
+  - "**/*"
+---
+
+# genice3-bernalstat
+
+- Design / API / implementation notes: `DESIGN.md` at repo root
+- BernalAtlas (ideal distributions): sibling `../BernalAtlas/`, linked from `GENICE.md`
+- Validation exporters (entry points): sibling `../genice3-validate/`
+- Core implementation: `genice3_bernalstat/exporter/bernalstat.py` (`extract_fragment_embeddings`)
+- GenIce2 reference: `../GenIce2/genice2/formats/_ringstat.py`
+- New chats: read `DESIGN.md` and `bernalstat.py` first

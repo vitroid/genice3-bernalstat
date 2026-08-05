@@ -1,0 +1,51 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.version]
+path = "genice3_bernalstat/__init__.py"
+
+[tool.hatch.build.targets.wheel]
+packages = ["genice3_bernalstat"]
+
+[project]
+dynamic = ["version"]
+name = "genice3-bernalstat"
+description = "GenIce3 exporter: fragment orientation statistics vs BernalAtlas ideal distributions"
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.13,<3.14"
+dependencies = [
+    "genice3 @ git+https://github.com/genice-dev/GenIce3.git",
+    "networkx>=3.6.1",
+    "igraph (>=0.11,<0.12)",
+    "bernalatlas @ git+https://github.com/vitroid/BernalAtlas.git",
+]
+
+# Exporters are registered via genice3-validate (thin re-exports of this package).
+
+[project.urls]
+Homepage = "https://github.com/vitroid/genice3-bernalstat"
+GenIce3 = "https://github.com/genice-dev/GenIce3"
+BernalAtlas = "https://github.com/vitroid/BernalAtlas"
+
+# poetry self add poetry-version-plugin
+[tool.poetry-version-plugin]
+source = "init"
+
+[tool.poetry]
+name = "genice3-bernalstat"
+version = "0.0.0"
+description = "GenIce3 exporter: fragment orientation statistics vs BernalAtlas ideal distributions"
+authors = ["vitroid <vitroid@gmail.com>"]
+license = "MIT"
+readme = "README.md"
+
+[tool.poetry.dependencies]
+python = ">=3.13,<3.14"
+genice3 = { git = "https://github.com/genice-dev/GenIce3.git" }
+networkx = "^3.6.1"
+igraph = "^0.11"
+bernalatlas = { git = "https://github.com/vitroid/BernalAtlas.git" }
+
+# Exporters are registered via genice3-validate (thin re-exports of this package).
